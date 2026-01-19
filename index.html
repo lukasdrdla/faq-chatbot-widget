@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FAQ Chatbot - Demo</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: system-ui, -apple-system, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .demo-content {
+        text-align: center;
+        color: white;
+        padding: 40px;
+      }
+      .demo-content h1 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+      }
+      .demo-content p {
+        font-size: 1.25rem;
+        opacity: 0.9;
+        max-width: 500px;
+        margin: 0 auto;
+      }
+      .demo-content .hint {
+        margin-top: 2rem;
+        font-size: 1rem;
+        opacity: 0.7;
+      }
+      .demo-content .hint span {
+        display: inline-block;
+        animation: bounce 2s infinite;
+      }
+      @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-5px); }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-content">
+      <h1>FAQ Chatbot</h1>
+      <p>Jednoduchý chatbot pro zodpovídání častých dotazů. Bez databáze, jen s předem definovanými odpověďmi.</p>
+      <p class="hint"><span>👉</span> Klikněte na bublinu vpravo dole</p>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

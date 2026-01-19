@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ Chatbot - HTML Example</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f5f5f5;
+      min-height: 100vh;
+      padding: 40px;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    h1 {
+      color: #333;
+      margin-bottom: 20px;
+    }
+    p {
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+    .card {
+      background: white;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      margin-bottom: 24px;
+    }
+    .card h2 {
+      color: #333;
+      margin-bottom: 12px;
+      font-size: 1.25rem;
+    }
+    code {
+      background: #f0f0f0;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+    pre {
+      background: #2d2d2d;
+      color: #f8f8f2;
+      padding: 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.875rem;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>FAQ Chatbot - HTML Příklad</h1>
+
+    <div class="card">
+      <h2>O tomto příkladu</h2>
+      <p>
+        Tento příklad ukazuje, jak použít FAQ Chatbot widget pomocí jednoduchého
+        <code>&lt;script&gt;</code> tagu bez nutnosti React frameworku.
+      </p>
+      <p>
+        Klikněte na bublinu vpravo dole pro otevření chatu.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>Použití</h2>
+      <pre><code>&lt;script src="faq-widget.min.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  window.initFAQChatbot({
+    faqs: [
+      {
+        id: 'hours',
+        question: 'V kolik máte otevřeno?',
+        keywords: ['hodiny', 'otevřeno'],
+        answer: 'Po-Pá: 9:00-17:00'
+      }
+    ],
+    theme: {
+      primaryColor: '#e74c3c'
+    }
+  });
+&lt;/script&gt;</code></pre>
+    </div>
+  </div>
+
+  <!-- FAQ Chatbot Widget -->
+  <!-- V produkci byste použili: <script src="https://cdn.example.com/faq-widget.min.js"></script> -->
+
+  <!-- Pro lokální testování - musíte nejprve spustit build -->
+  <script>
+    // Konfigurace chatbota
+    window.FAQChatbotConfig = {
+      faqs: [
+        {
+          id: 'hours',
+          question: 'V kolik máte otevřeno?',
+          keywords: ['hodiny', 'otevřeno', 'zavřeno', 'čas'],
+          answer: '<strong>Otevírací doba:</strong><br>Po-Pá: 9:00-17:00<br>So: 10:00-14:00'
+        },
+        {
+          id: 'contact',
+          question: 'Jak vás mohu kontaktovat?',
+          keywords: ['kontakt', 'telefon', 'email'],
+          answer: '📞 <a href="tel:+420123456789">+420 123 456 789</a><br>📧 <a href="mailto:info@example.cz">info@example.cz</a>'
+        },
+        {
+          id: 'services',
+          question: 'Jaké služby nabízíte?',
+          keywords: ['služby', 'nabídka', 'co děláte'],
+          answer: 'Nabízíme:<br>• Tvorba webů<br>• Marketing<br>• Design'
+        }
+      ],
+      theme: {
+        primaryColor: '#e74c3c'
+      },
+      branding: {
+        title: 'Potřebujete pomoc?',
+        subtitle: 'Jsme tu pro vás',
+        botName: 'Pomocník'
+      },
+      behavior: {
+        quickReplies: [
+          'V kolik máte otevřeno?',
+          'Jaké služby nabízíte?'
+        ]
+      }
+    };
+  </script>
+
+  <!-- Uncomment after building the widget: -->
+  <!-- <script src="../../dist/widget/faq-widget.min.js"></script> -->
+
+  <p style="text-align: center; color: #999; margin-top: 40px; font-size: 14px;">
+    ⚠️ Pro zobrazení chatbota je nutné nejprve spustit <code>npm run build:lib</code>
+    a odkomentovat script tag výše.
+  </p>
+</body>
+</html>

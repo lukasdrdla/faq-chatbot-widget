@@ -1,0 +1,38 @@
+/**
+ * FAQ Chatbot - CSS Variables
+ * Tyto proměnné jsou přepisovány dynamicky pomocí inline styles
+ */
+
+:root {
+  /* Barvy */
+  --faq-primary: #007bff;
+  --faq-primary-hover: #0056b3;
+  --faq-bg: #ffffff;
+  --faq-user-msg: #007bff;
+  --faq-bot-msg: #f1f3f5;
+  --faq-text: #212529;
+  --faq-text-light: #6c757d;
+  --faq-border: #e9ecef;
+
+  /* Typografie */
+  --faq-font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --faq-font-size: 14px;
+  --faq-line-height: 1.5;
+
+  /* Rozměry */
+  --faq-width: 380px;
+  --faq-height: 520px;
+  --faq-bubble-size: 60px;
+  --faq-radius: 16px;
+  --faq-radius-sm: 8px;
+  --faq-radius-msg: 18px;
+
+  /* Stíny */
+  --faq-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  --faq-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --faq-shadow-bubble: 0 4px 20px rgba(0, 0, 0, 0.2);
+
+  /* Přechody */
+  --faq-transition: 0.2s ease;
+  --faq-transition-slow: 0.3s ease;
+}

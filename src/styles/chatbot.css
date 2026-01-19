@@ -1,0 +1,436 @@
+/**
+ * FAQ Chatbot - Main Styles
+ */
+
+@import './variables.css';
+@import './animations.css';
+
+/* ========================================
+   Container
+   ======================================== */
+
+.faq-chatbot {
+  font-family: var(--faq-font);
+  font-size: var(--faq-font-size);
+  line-height: var(--faq-line-height);
+  color: var(--faq-text);
+  box-sizing: border-box;
+}
+
+.faq-chatbot *,
+.faq-chatbot *::before,
+.faq-chatbot *::after {
+  box-sizing: border-box;
+}
+
+/* ========================================
+   Chat Bubble (Floating Button)
+   ======================================== */
+
+.faq-bubble {
+  width: var(--faq-bubble-size);
+  height: var(--faq-bubble-size);
+  border-radius: 50%;
+  background: var(--faq-primary);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--faq-shadow-bubble);
+  transition: transform var(--faq-transition), box-shadow var(--faq-transition);
+}
+
+.faq-bubble:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 28px rgba(0, 0, 0, 0.25);
+}
+
+.faq-bubble:active {
+  transform: scale(0.95);
+}
+
+.faq-bubble--pulse {
+  animation: faq-pulse 2s ease-in-out infinite;
+}
+
+.faq-bubble__icon {
+  width: 28px;
+  height: 28px;
+  color: white;
+  transition: transform var(--faq-transition);
+}
+
+.faq-bubble--open .faq-bubble__icon {
+  transform: rotate(90deg);
+}
+
+/* ========================================
+   Chat Window
+   ======================================== */
+
+.faq-window {
+  width: var(--faq-width);
+  height: var(--faq-height);
+  max-height: calc(100vh - 100px);
+  background: var(--faq-bg);
+  border-radius: var(--faq-radius);
+  box-shadow: var(--faq-shadow);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: faq-slide-up 0.3s ease forwards;
+}
+
+.faq-window--closing {
+  animation: faq-slide-down 0.2s ease forwards;
+}
+
+/* Header */
+.faq-header {
+  padding: 16px 20px;
+  background: var(--faq-primary);
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.faq-header__avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.faq-header__avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.faq-header__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.faq-header__title {
+  font-weight: 600;
+  font-size: 16px;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.faq-header__subtitle {
+  font-size: 12px;
+  opacity: 0.85;
+  margin: 2px 0 0;
+}
+
+.faq-header__close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--faq-transition);
+  flex-shrink: 0;
+}
+
+.faq-header__close:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.faq-header__close svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Messages Container */
+.faq-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scroll-behavior: smooth;
+}
+
+.faq-messages::-webkit-scrollbar {
+  width: 6px;
+}
+
+.faq-messages::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.faq-messages::-webkit-scrollbar-thumb {
+  background: var(--faq-border);
+  border-radius: 3px;
+}
+
+.faq-messages::-webkit-scrollbar-thumb:hover {
+  background: var(--faq-text-light);
+}
+
+/* ========================================
+   Message
+   ======================================== */
+
+.faq-message {
+  max-width: 85%;
+  animation: faq-fade-in 0.3s ease forwards;
+}
+
+.faq-message--user {
+  align-self: flex-end;
+}
+
+.faq-message--bot {
+  align-self: flex-start;
+}
+
+.faq-message__content {
+  padding: 10px 14px;
+  border-radius: var(--faq-radius-msg);
+  word-wrap: break-word;
+}
+
+.faq-message--user .faq-message__content {
+  background: var(--faq-user-msg);
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+
+.faq-message--bot .faq-message__content {
+  background: var(--faq-bot-msg);
+  color: var(--faq-text);
+  border-bottom-left-radius: 4px;
+}
+
+/* HTML content in bot messages */
+.faq-message--bot .faq-message__content a {
+  color: var(--faq-primary);
+  text-decoration: none;
+}
+
+.faq-message--bot .faq-message__content a:hover {
+  text-decoration: underline;
+}
+
+.faq-message--bot .faq-message__content strong {
+  font-weight: 600;
+}
+
+.faq-message--bot .faq-message__content ul,
+.faq-message--bot .faq-message__content ol {
+  margin: 8px 0;
+  padding-left: 20px;
+}
+
+.faq-message--bot .faq-message__content li {
+  margin: 4px 0;
+}
+
+/* ========================================
+   Typing Indicator
+   ======================================== */
+
+.faq-typing {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 16px;
+  background: var(--faq-bot-msg);
+  border-radius: var(--faq-radius-msg);
+  border-bottom-left-radius: 4px;
+  width: fit-content;
+  animation: faq-fade-in 0.2s ease forwards;
+}
+
+.faq-typing__dot {
+  width: 8px;
+  height: 8px;
+  background: var(--faq-text-light);
+  border-radius: 50%;
+  animation: faq-bounce 1.4s ease-in-out infinite;
+}
+
+.faq-typing__dot:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.faq-typing__dot:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+/* ========================================
+   Quick Replies
+   ======================================== */
+
+.faq-quick-replies {
+  padding: 12px 16px;
+  border-top: 1px solid var(--faq-border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.faq-quick-replies__label {
+  width: 100%;
+  font-size: 12px;
+  color: var(--faq-text-light);
+  margin-bottom: 4px;
+}
+
+.faq-quick-reply {
+  padding: 8px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--faq-border);
+  background: white;
+  color: var(--faq-text);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all var(--faq-transition);
+}
+
+.faq-quick-reply:hover {
+  border-color: var(--faq-primary);
+  color: var(--faq-primary);
+  background: rgba(0, 123, 255, 0.05);
+}
+
+.faq-quick-reply:active {
+  transform: scale(0.97);
+}
+
+/* ========================================
+   Input Area
+   ======================================== */
+
+.faq-input {
+  padding: 12px 16px;
+  border-top: 1px solid var(--faq-border);
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+  flex-shrink: 0;
+  background: var(--faq-bg);
+}
+
+.faq-input__field {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1px solid var(--faq-border);
+  border-radius: 20px;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color var(--faq-transition);
+  resize: none;
+  max-height: 100px;
+  line-height: 1.4;
+}
+
+.faq-input__field:focus {
+  border-color: var(--faq-primary);
+}
+
+.faq-input__field::placeholder {
+  color: var(--faq-text-light);
+}
+
+.faq-input__send {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: var(--faq-primary);
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--faq-transition);
+  flex-shrink: 0;
+}
+
+.faq-input__send:hover:not(:disabled) {
+  background: var(--faq-primary-hover);
+  transform: scale(1.05);
+}
+
+.faq-input__send:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.faq-input__send svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ========================================
+   Mobile Responsive
+   ======================================== */
+
+@media (max-width: 480px) {
+  .faq-window {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    border-radius: 0 !important;
+    z-index: 10000;
+  }
+
+  .faq-bubble {
+    width: 54px;
+    height: 54px;
+  }
+
+  .faq-messages {
+    padding: 12px;
+  }
+
+  .faq-message {
+    max-width: 90%;
+  }
+
+  .faq-quick-replies {
+    padding: 10px 12px;
+  }
+
+  .faq-input {
+    padding: 10px 12px;
+  }
+}
+
+/* ========================================
+   Dark Mode (optional - based on CSS var)
+   ======================================== */
+
+.faq-chatbot--dark {
+  --faq-bg: #1a1a2e;
+  --faq-text: #eaeaea;
+  --faq-text-light: #a0a0a0;
+  --faq-bot-msg: #2d2d44;
+  --faq-border: #3d3d5c;
+}
