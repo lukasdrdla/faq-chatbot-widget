@@ -40,6 +40,10 @@ export { useFAQSearch } from './hooks/useFAQSearch';
 export { mergeConfig, validateConfig, generateCSSVariables } from './utils/config';
 export { findBestMatch, tokenize, getRandomSuggestions } from './utils/search';
 
+// Config Generator (pro snadné nastavení pro klienty)
+export { generateConfig } from './templates/config-generator';
+export type { ClientInfo } from './templates/config-generator';
+
 // Types
 export type {
   FAQEntry,
